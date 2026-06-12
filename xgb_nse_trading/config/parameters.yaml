@@ -1,0 +1,42 @@
+# XGBoost NSE Minute Trading Model — Parameters
+
+# Model hyperparameters
+model:
+  n_estimators: 300
+  max_depth: 5
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  random_state: 42
+  tree_method: hist
+  n_jobs: -1
+
+# Data parameters
+data:
+  symbol: RELIANCE
+  days: 30
+  forward_minutes: 5
+  test_size: 0.3
+
+# Backtest parameters
+backtest:
+  n_windows: 5
+  train_size: 0.7
+  test_size: 0.2
+  gap_days: 1
+
+# Feature engineering
+features:
+  rsi_window: 14
+  atr_window: 14
+  bb_window: 20
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+
+# Paths (relative to project root)
+paths:
+  raw_ohlcv: data/raw/ohlcv
+  raw_fii: data/raw/fii
+  processed: data/processed
+  results: data/results
